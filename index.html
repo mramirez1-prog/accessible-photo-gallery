@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Interactive Photo Gallery</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f9;
+      color: #1a202c;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #1b365d;
+      margin-bottom: 10px;
+    }
+    p.instructions {
+      color: #2d3748;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+    #image {
+      width: 560px;
+      max-width: 95%;
+      height: 340px;
+      margin: 0 auto 25px auto;
+      border: 4px solid #1b365d;
+      border-radius: 8px;
+      background-color: #1b365d;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      box-sizing: border-box;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .preview {
+      width: 240px;
+      height: 160px;
+      object-fit: cover;
+      border: 3px solid #2c5282;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .preview:hover,
+    .preview:focus {
+      transform: scale(1.04);
+      border-color: #d69e2e;
+      outline: 4px solid #d69e2e;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body onload="addTabFocus()">
+  <main>
+    <h1>Nature &amp; Landscape Photo Gallery</h1>
+    <p class="instructions">Hover over an image or press the Tab key to preview each landscape in full detail.</p>
+
+    <div id="image" aria-live="polite">
+      Hover over an image below to display here.
+    </div>
+
+    <div class="gallery-grid">
+      <img class="preview"
+           src="foto1.jpg"
+           alt="Misty pine forest valley beneath towering granite cliffs at sunrise"
+           onmouseover="upDate(this)"
+           onmouseleave="unDo()"
+           onfocus="upDate(this)"
+           onblur="unDo()">
+
+      <img class="preview"
+           src="foto2.jpg"
+           alt="Golden sunbeams shining over a quiet mountain ridge and green valley"
+           onmouseover="upDate(this)"
+           onmouseleave="unDo()"
+           onfocus="upDate(this)"
+           onblur="unDo()">
+
+      <img class="preview"
+           src="foto3.jpg"
+           alt="Turquoise ocean waves gently washing onto a clean sandy beach"
+           onmouseover="upDate(this)"
+           onmouseleave="unDo()"
+           onfocus="upDate(this)"
+           onblur="unDo()">
+
+      <img class="preview"
+           src="foto4.jpg"
+           alt="Sunlight filtering through tall green trees along a peaceful woodland trail"
+           onmouseover="upDate(this)"
+           onmouseleave="unDo()"
+           onfocus="upDate(this)"
+           onblur="unDo()">
+
+      <img class="preview"
+           src="foto5.jpg"
+           alt="Fog rolling over lush green mountain peaks during early morning"
+           onmouseover="upDate(this)"
+           onmouseleave="unDo()"
+           onfocus="upDate(this)"
+           onblur="unDo()">
+
+      <img class="preview"
+           src="foto6.jpg"
+           alt="Calm alpine lake reflecting snow-dusted mountains under a clear blue sky"
+           onmouseover="upDate(this)"
+           onmouseleave="unDo()"
+           onfocus="upDate(this)"
+           onblur="unDo()">
+    </div>
+  </main>
+
+  <script>
+    function upDate(previewPic) {
+      console.log("Event triggered for image:", previewPic.alt);
+      const imageBox = document.getElementById("image");
+      imageBox.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageBox.innerHTML = previewPic.alt;
+    }
+
+    function unDo() {
+      const imageBox = document.getElementById("image");
+      imageBox.style.backgroundImage = "url('')";
+      imageBox.innerHTML = "Hover over an image below to display here.";
+    }
+
+    function addTabFocus() {
+      console.log("Page loaded: addTabFocus event triggered.");
+      const images = document.querySelectorAll(".preview");
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+    }
+  </script>
+</body>
+</html>
