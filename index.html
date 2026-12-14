@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accessible Interactive Photo Gallery</title>
+  <title>Celestial &amp; Angelic Art Photo Gallery</title>
   <style>
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -71,17 +71,17 @@
 </head>
 <body onload="addTabFocus()">
   <main>
-    <h1>Nature &amp; Landscape Photo Gallery</h1>
-    <p class="instructions">Hover over an image or press the Tab key to preview each landscape in full detail.</p>
+    <h1>Celestial &amp; Angelic Art Photo Gallery</h1>
+    <p class="instructions">Hover over an artwork or press the Tab key to preview each angelic illustration in full detail.</p>
 
     <div id="image" aria-live="polite">
-      Hover over an image below to display here.
+      Hover over an artwork below to display here.
     </div>
 
     <div class="gallery-grid">
       <img class="preview"
            src="foto1.jpg"
-           alt="Misty pine forest valley beneath towering granite cliffs at sunrise"
+           alt="Classical illustration of a winged archangel in red and blue robes holding a chain against a blue sky"
            onmouseover="upDate(this)"
            onmouseleave="unDo()"
            onfocus="upDate(this)"
@@ -89,7 +89,7 @@
 
       <img class="preview"
            src="foto2.jpg"
-           alt="Golden sunbeams shining over a quiet mountain ridge and green valley"
+           alt="Angel dressed in flowing green robes holding a staff and a golden lantern"
            onmouseover="upDate(this)"
            onmouseleave="unDo()"
            onfocus="upDate(this)"
@@ -97,7 +97,7 @@
 
       <img class="preview"
            src="foto3.jpg"
-           alt="Turquoise ocean waves gently washing onto a clean sandy beach"
+           alt="Golden celestial mandala surrounded by radiant winged angels in a cosmic sky"
            onmouseover="upDate(this)"
            onmouseleave="unDo()"
            onfocus="upDate(this)"
@@ -105,7 +105,7 @@
 
       <img class="preview"
            src="foto4.jpg"
-           alt="Sunlight filtering through tall green trees along a peaceful woodland trail"
+           alt="Circular wheel of colorful winged angels arranged around a glowing starry center"
            onmouseover="upDate(this)"
            onmouseleave="unDo()"
            onfocus="upDate(this)"
@@ -113,7 +113,7 @@
 
       <img class="preview"
            src="foto5.jpg"
-           alt="Fog rolling over lush green mountain peaks during early morning"
+           alt="Gathering of celestial angels standing in golden light before a grand throne"
            onmouseover="upDate(this)"
            onmouseleave="unDo()"
            onfocus="upDate(this)"
@@ -121,7 +121,7 @@
 
       <img class="preview"
            src="foto6.jpg"
-           alt="Calm alpine lake reflecting snow-dusted mountains under a clear blue sky"
+           alt="Armored warrior archangel with white wings holding a glowing crimson sword"
            onmouseover="upDate(this)"
            onmouseleave="unDo()"
            onfocus="upDate(this)"
@@ -140,7 +140,7 @@
     function unDo() {
       const imageBox = document.getElementById("image");
       imageBox.style.backgroundImage = "url('')";
-      imageBox.innerHTML = "Hover over an image below to display here.";
+      imageBox.innerHTML = "Hover over an artwork below to display here.";
     }
 
     function addTabFocus() {
